@@ -1,0 +1,203 @@
+/*
+ * Repo Shelf: everything inherits from the theme.
+ * Fonts, heading styles, link colors and spacing come from theme.json /
+ * global styles; borders and tints are derived from the current text color,
+ * so cards work in light and dark color schemes without extra settings.
+ */
+
+.wp-block-repo-shelf-repos {
+	--repo-shelf-gap: var(--wp--style--block-gap, 1.5rem);
+	--repo-shelf-pad: var(--wp--preset--spacing--40, 1.25rem);
+	--repo-shelf-radius: var(--wp--custom--border-radius, 0.5rem);
+	--repo-shelf-line: color-mix(in srgb, currentColor 16%, transparent);
+	--repo-shelf-tint: color-mix(in srgb, currentColor 5%, transparent);
+	--repo-shelf-muted: color-mix(in srgb, currentColor 70%, transparent);
+	--repo-shelf-small: var(--wp--preset--font-size--small, 0.875em);
+	container-type: inline-size;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--repo-shelf-gap);
+	/* Up to N columns; each card at least ~15rem wide, so it wraps on narrow screens. */
+	grid-template-columns: repeat(
+		auto-fill,
+		minmax(
+			min(100%, max(15rem, calc((100% - (var(--repo-shelf-columns, 3) - 1) * var(--repo-shelf-gap)) / var(--repo-shelf-columns, 3)))),
+			1fr
+		)
+	);
+}
+
+/* Cards ------------------------------------------------------------------ */
+
+.wp-block-repo-shelf-repos .repo-shelf__card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6em;
+	margin: 0;
+	padding: var(--repo-shelf-pad);
+	border: 1px solid var(--repo-shelf-line);
+	border-radius: var(--repo-shelf-radius);
+	min-width: 0;
+	position: relative;
+}
+
+.wp-block-repo-shelf-repos.is-style-filled .repo-shelf__card {
+	border-color: transparent;
+	background: var(--repo-shelf-tint);
+}
+
+.wp-block-repo-shelf-repos.is-style-plain .repo-shelf__list {
+	gap: 0;
+}
+
+.wp-block-repo-shelf-repos.is-style-plain .repo-shelf__card {
+	border: 0;
+	border-radius: 0;
+	border-bottom: 1px solid var(--repo-shelf-line);
+	padding-inline: 0;
+}
+
+.wp-block-repo-shelf-repos.is-style-plain .repo-shelf__card:last-child {
+	border-bottom: 0;
+}
+
+.wp-block-repo-shelf-repos.is-style-plain .repo-shelf__list {
+	grid-template-columns: 1fr;
+}
+
+/* Content -------------------------------------------------------------- */
+
+.wp-block-repo-shelf-repos .repo-shelf__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium, 1.125em);
+	overflow-wrap: anywhere;
+}
+
+/* Whole card is clickable, title stays the only link for screen readers. */
+.wp-block-repo-shelf-repos:not(.is-style-plain) .repo-shelf__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.wp-block-repo-shelf-repos:not(.is-style-plain) .repo-shelf__card:has(.repo-shelf__link:hover) {
+	border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__link:focus-visible {
+	outline: none;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__card:has(.repo-shelf__link:focus-visible) {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__description {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__badge {
+	align-self: flex-start;
+	font-size: var(--repo-shelf-small);
+	padding: 0.1em 0.6em;
+	border: 1px solid var(--repo-shelf-line);
+	border-radius: 999px;
+	color: var(--repo-shelf-muted);
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__topics {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35em;
+	font-size: var(--repo-shelf-small);
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__topic {
+	margin: 0;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	background: var(--repo-shelf-tint);
+	border: 1px solid var(--repo-shelf-line);
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__meta {
+	margin: auto 0 0;
+	padding-top: 0.25em;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4em 1.1em;
+	font-size: var(--repo-shelf-small);
+	color: var(--repo-shelf-muted);
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__meta > * {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__icon {
+	width: 1em;
+	height: 1em;
+	flex: none;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__dot {
+	width: 0.7em;
+	height: 0.7em;
+	border-radius: 50%;
+	background: var(--repo-shelf-lang, currentColor);
+	box-shadow: 0 0 0 1px var(--repo-shelf-line);
+	flex: none;
+}
+
+/* Website link sits above the full-card link so it stays clickable. */
+.wp-block-repo-shelf-repos .repo-shelf__homepage {
+	position: relative;
+	z-index: 1;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__card.is-archived {
+	opacity: 0.75;
+}
+
+.wp-block-repo-shelf-repos .repo-shelf__notice {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed var(--repo-shelf-line);
+	font-size: var(--repo-shelf-small);
+}
+
+/* Older browsers without color-mix(): fall back to neutral greys. */
+@supports not (color: color-mix(in srgb, red 50%, transparent)) {
+	.wp-block-repo-shelf-repos {
+		--repo-shelf-line: rgba(127, 127, 127, 0.3);
+		--repo-shelf-tint: rgba(127, 127, 127, 0.08);
+		--repo-shelf-muted: inherit;
+	}
+}
+
+.wp-block-repo-shelf-repos .screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}

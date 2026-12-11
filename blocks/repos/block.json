@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "repo-shelf/repos",
+	"version": "0.1.0",
+	"title": "GitHub Repositories",
+	"category": "embed",
+	"icon": "media-code",
+	"description": "Show GitHub repositories as cards that follow your theme: hand-picked repos or all public repos of a user or organization.",
+	"keywords": [ "github", "repository", "code", "projects", "portfolio" ],
+	"textdomain": "repo-shelf",
+	"attributes": {
+		"source": { "type": "string", "enum": [ "user", "repos" ], "default": "user" },
+		"user": { "type": "string", "default": "" },
+		"repos": { "type": "string", "default": "" },
+		"limit": { "type": "number", "default": 6 },
+		"sort": { "type": "string", "enum": [ "updated", "stars", "name" ], "default": "updated" },
+		"columns": { "type": "number", "default": 3 },
+		"includeForks": { "type": "boolean", "default": false },
+		"includeArchived": { "type": "boolean", "default": false },
+		"showDescription": { "type": "boolean", "default": true },
+		"showTopics": { "type": "boolean", "default": true },
+		"showLanguage": { "type": "boolean", "default": true },
+		"showStars": { "type": "boolean", "default": true },
+		"showForks": { "type": "boolean", "default": true },
+		"showUpdated": { "type": "boolean", "default": true },
+		"showOwner": { "type": "boolean", "default": false },
+		"showHomepage": { "type": "boolean", "default": true },
+		"headingLevel": { "type": "number", "default": 3 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"example": {
+		"attributes": { "source": "repos", "repos": "WordPress/gutenberg", "columns": 1 }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php"
+}

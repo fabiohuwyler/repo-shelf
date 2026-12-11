@@ -1,0 +1,9 @@
+/* In the editor the preview is for looking, not clicking. */
+.wp-block-repo-shelf-repos .repo-shelf__list a {
+	pointer-events: none;
+}
+
+.wp-block-repo-shelf-repos .components-placeholder .components-base-control {
+	width: 100%;
+	max-width: 28rem;
+}
